@@ -1,0 +1,6 @@
+@ExamenMasterLoyalty_HostAddress = http://localhost:5233
+
+GET {{ExamenMasterLoyalty_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
