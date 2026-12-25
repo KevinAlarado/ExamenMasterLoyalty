@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="ExamenMasterLoyalty/ExamenMasterLoyalty.csproj" />
+  <Project Path="MasterLoyaltyBusiness/MasterLoyaltyBusiness.csproj" />
+  <Project Path="MasterLoyaltyData/MasterLoyaltyData.csproj" />
   <Project Path="MasterLoyaltyModel/MasterLoyaltyModel.csproj" />
 </Solution>

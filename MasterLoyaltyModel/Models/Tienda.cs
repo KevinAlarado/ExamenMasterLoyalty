@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace MasterLoyaltyModel.Models;
 
-public partial class Tiendum
+public partial class Tienda
 {
     public int TiendaId { get; set; }
 
@@ -17,5 +17,5 @@ public partial class Tiendum
 
     public DateTime? UpdatedAt { get; set; }
 
-    public virtual ICollection<ArticuloTiendum> ArticuloTienda { get; set; } = new List<ArticuloTiendum>();
+    public virtual ICollection<ArticuloTienda> ArticuloTienda { get; set; } = new List<ArticuloTienda>();
 }

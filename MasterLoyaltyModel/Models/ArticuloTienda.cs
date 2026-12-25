@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace MasterLoyaltyModel.Models;
 
-public partial class ArticuloTiendum
+public partial class ArticuloTienda
 {
     public int ArticuloTiendaId { get; set; }
 
@@ -19,5 +19,5 @@ public partial class ArticuloTiendum
 
     public virtual Articulo Articulo { get; set; } = null!;
 
-    public virtual Tiendum Tienda { get; set; } = null!;
+    public virtual Tienda Tienda { get; set; } = null!;
 }

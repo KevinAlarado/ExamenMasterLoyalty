@@ -19,6 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MasterLoyaltyBusiness\MasterLoyaltyBusiness.csproj" />
+    <ProjectReference Include="..\MasterLoyaltyData\MasterLoyaltyData.csproj" />
     <ProjectReference Include="..\MasterLoyaltyModel\MasterLoyaltyModel.csproj" />
   </ItemGroup>
 

@@ -18,18 +18,15 @@ public partial class MasterLoyaltyContext : DbContext
 
     public virtual DbSet<Articulo> Articulos { get; set; }
 
-    public virtual DbSet<ArticuloTiendum> ArticuloTienda { get; set; }
+    public virtual DbSet<ArticuloTienda> ArticuloTienda { get; set; }
 
     public virtual DbSet<Cliente> Clientes { get; set; }
 
     public virtual DbSet<ClienteArticulo> ClienteArticulos { get; set; }
 
-    public virtual DbSet<Tiendum> Tienda { get; set; }
+    public virtual DbSet<Tienda> Tienda { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-1LBVHJQ\\MSSQLSERVER01;Initial Catalog=MasterLoyalty;Integrated Security=True;Trust Server Certificate=True;");
-
+    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Articulo>(entity =>
@@ -49,7 +46,7 @@ public partial class MasterLoyaltyContext : DbContext
             entity.Property(e => e.UpdatedAt).HasPrecision(0);
         });
 
-        modelBuilder.Entity<ArticuloTiendum>(entity =>
+        modelBuilder.Entity<ArticuloTienda>(entity =>
         {
             entity.HasKey(e => e.ArticuloTiendaId);
 
@@ -119,7 +116,7 @@ public partial class MasterLoyaltyContext : DbContext
                 .HasConstraintName("FK_ClienteArticulo_Clientes");
         });
 
-        modelBuilder.Entity<Tiendum>(entity =>
+        modelBuilder.Entity<Tienda>(entity =>
         {
             entity.HasKey(e => e.TiendaId);
 
