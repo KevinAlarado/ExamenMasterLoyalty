@@ -2,11 +2,16 @@ import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CarritoService } from '../../core/services/carrito.service';
 import { Carrito, CompraResult, HistorialCompra } from '../../core/models/models';
+import { MatTableModule } from '@angular/material/table';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
+
 
 @Component({
   selector: 'app-carrito',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MatCardModule, MatTableModule, MatButtonModule, MatIconModule],
   templateUrl: './carrito.html',
   styleUrl: './carrito.css'
 })
@@ -14,6 +19,7 @@ export class CarritoComponent implements OnInit {
   private readonly service = inject(CarritoService);
   private readonly cdr = inject(ChangeDetectorRef);
 
+  displayedColumns: string[] = ['descripcion', 'precio', 'cantidad', 'subtotal', 'acciones'];
   carrito: Carrito | null = null;
   loading = true;
   error: string | null = null;

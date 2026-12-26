@@ -81,16 +81,21 @@ builder.Services.AddAuthorization();
 // Configure the HTTP request pipeline.
 
 var app = builder.Build();
-if (app.Environment.IsDevelopment())
+//if (app.Environment.IsDevelopment())
+//{
+//    app.MapOpenApi();
+
+//    app.UseSwaggerUI(options =>
+//    {
+//        options.SwaggerEndpoint("/openapi/v1.json", "Master Loyalty API v1");
+//    });
+//}
+app.MapOpenApi();
+
+app.UseSwaggerUI(options =>
 {
-    app.MapOpenApi();
-
-    app.UseSwaggerUI(options =>
-    {
-        options.SwaggerEndpoint("/openapi/v1.json", "Master Loyalty API v1");
-    });
-}
-
+    options.SwaggerEndpoint("/openapi/v1.json", "Master Loyalty API v1");
+});
 
 
 app.UseCors("AngularPolicy");
@@ -102,5 +107,11 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<MasterLoyaltyContext>();
+    db.Database.Migrate();
+}
 
 app.Run();

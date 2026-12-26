@@ -2,11 +2,13 @@ import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CarritoService } from '../../core/services/carrito.service';
 import { HistorialCompra } from '../../core/models/models';
+import { MatTableModule } from '@angular/material/table';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-compras',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MatTableModule, MatCardModule],
   templateUrl: './compras.html',
   styleUrl: './compras.css'
 })
@@ -14,6 +16,7 @@ export class Compras implements OnInit {
   private readonly service = inject(CarritoService);
   private readonly cdr = inject(ChangeDetectorRef);
 
+  displayedColumns: string[] = ['descripcion', 'codigo', 'precio', 'cantidad', 'subtotal'];
   historial: HistorialCompra[] = [];
   loading = true;
   error: string | null = null;

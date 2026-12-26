@@ -1,31 +1,37 @@
-<h2>Catálogo de productos</h2>
+<h2 class="titulo">Catálogo de productos</h2>
 
 @if (loading) {
   <p>Cargando productos...</p>
 } @else {
   @if (error) {
-    <p style="color: red">{{ error }}</p>
+    <p class="error">{{ error }}</p>
   } @else {
-    <div class="grid">
+    <div class="grid" [class.mobile]="isMobile$ | async">
       @for (a of articulos; track a.articuloId) {
-        <div class="card">
+        <mat-card class="product-card">
           @if (a.imagen) {
-            <img [src]="a.imagen" [alt]="a.descripcion" class="thumb" />
+            <img mat-card-image [src]="a.imagen" [alt]="a.descripcion" />
           } @else {
-            <div class="thumb placeholder">Sin imagen</div>
+            <div class="thumb-placeholder">Sin imagen</div>
           }
 
-          <h3>{{ a.descripcion }}</h3>
-          <p class="codigo">{{ a.codigo }}</p>
-          <p class="precio">${{ a.precio | number:'1.2-2' }}</p>
-          <p class="stock" [class.sin-stock]="a.stock <= 0">
-            Stock: {{ a.stock }}
-          </p>
+          <mat-card-content>
+            <h3>{{ a.descripcion }}</h3>
+            <p class="codigo">{{ a.codigo }}</p>
+            <p class="precio">${{ a.precio | number:'1.2-2' }}</p>
+            <p class="stock" [class.sin-stock]="a.stock <= 0">
+              Stock: {{ a.stock }}
+            </p>
+          </mat-card-content>
 
-          <button type="button" [disabled]="a.stock <= 0" (click)="agregar(a)">
-            {{ a.stock <= 0 ? 'Agotado' : 'Agregar al carrito' }}
-          </button>
-        </div>
+          <mat-card-actions>
+            <button mat-raised-button color="primary"
+                    [disabled]="a.stock <= 0"
+                    (click)="agregar(a)">
+              {{ a.stock <= 0 ? 'Agotado' : 'Agregar al carrito' }}
+            </button>
+          </mat-card-actions>
+        </mat-card>
       } @empty {
         <p>No hay artículos disponibles.</p>
       }

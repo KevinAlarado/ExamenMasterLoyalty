@@ -4,7 +4,14 @@ import { FormsModule } from '@angular/forms';
 import { ArticuloService } from '../../core/services/articulo.service';
 import { TiendaService } from '../../core/services/tienda.service';
 import { Articulo, Tienda, ArticuloTiendaInput } from '../../core/models/models';
-
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatTableModule } from '@angular/material/table';
+import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
 interface ArticuloForm {
   codigo: string;
   descripcion: string;
@@ -17,7 +24,11 @@ interface ArticuloForm {
 @Component({
   selector: 'app-articulos',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule, FormsModule,
+    MatFormFieldModule, MatInputModule, MatButtonModule,
+    MatTableModule, MatSelectModule, MatCheckboxModule, MatIconModule, MatCardModule
+  ],
   templateUrl: './articulos.html',
   styleUrl: './articulos.css'
 })
@@ -26,6 +37,7 @@ export class Articulos implements OnInit {
   private readonly tiendaService = inject(TiendaService);
   private readonly cdr = inject(ChangeDetectorRef);
 
+  displayedColumns: string[] = ['articuloId', 'codigo', 'descripcion', 'precio', 'stock', 'isActive', 'acciones'];
   articulos: Articulo[] = [];
   tiendas: Tienda[] = [];
   loading = true;

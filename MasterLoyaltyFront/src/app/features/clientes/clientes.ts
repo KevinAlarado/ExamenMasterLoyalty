@@ -4,6 +4,15 @@ import { FormsModule } from '@angular/forms';
 import { ClienteService } from '../../core/services/cliente.service';
 import { Cliente } from '../../core/models/models';
 
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatTableModule } from '@angular/material/table';
+import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
+
 interface ClienteForm {
   nombre: string;
   apellidos: string;
@@ -17,7 +26,11 @@ interface ClienteForm {
 @Component({
   selector: 'app-clientes',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule, FormsModule,
+    MatFormFieldModule, MatInputModule, MatButtonModule,
+    MatTableModule, MatSelectModule, MatCheckboxModule, MatIconModule, MatCardModule
+  ],
   templateUrl: './clientes.html',
   styleUrl: './clientes.css'
 })
@@ -25,6 +38,11 @@ export class Clientes implements OnInit {
   private readonly service = inject(ClienteService);
   private readonly cdr = inject(ChangeDetectorRef);
 
+  displayedColumns: string[] = [
+    'clienteId', 'nombre', 'apellidos', 'direccion',
+    'email', 'rol', 'isActive', 'acciones'
+  ];
+  
   clientes: Cliente[] = [];
   loading = true;
   error: string | null = null;

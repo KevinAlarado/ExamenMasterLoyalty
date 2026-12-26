@@ -99,6 +99,15 @@ export interface LoginResponse {
   expiresAt: string;
 }
 
+
+export interface RegisterRequest {
+  nombre: string;
+  apellidos: string;
+  direccion?: string;
+  email: string;
+  password: string;
+}
+
 export interface CarritoItem {
   articuloId: number;
   codigo: string;

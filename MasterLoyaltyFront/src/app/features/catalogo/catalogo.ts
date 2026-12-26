@@ -5,11 +5,22 @@ import { CarritoService } from '../../core/services/carrito.service';
 import { AuthService } from '../../core/services/auth.service';
 import { Router } from '@angular/router';
 import { Articulo } from '../../core/models/models';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+
+import { LayoutService } from '../../core/services/estilo/layout.service';
 
 @Component({
   selector: 'app-catalogo',
   standalone: true,
-  imports: [CommonModule],
+  imports: 
+  [
+    CommonModule,
+    MatCardModule,    
+    MatButtonModule,
+    MatIconModule
+  ],
   templateUrl: './catalogo.html',
   styleUrl: './catalogo.css'
 })
@@ -19,6 +30,9 @@ export class Catalogo implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly layout = inject(LayoutService);
+  
+  isMobile$ = this.layout.isMobile$;
 
   articulos: Articulo[] = [];
   loading = true;        

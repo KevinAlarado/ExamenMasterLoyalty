@@ -1,12 +1,20 @@
-table {
-  font-size: .9rem;
+.titulo { margin: 16px; }
+.form-card, .table-card { margin: 16px; }
+
+.form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
 }
 
-button {
-  margin-right: .25rem;
-  cursor: pointer;
+.form-acciones {
+  display: flex;
+  gap: 8px;
 }
 
-input, select {
-  padding: .35rem .5rem;
-}
+.table-container { overflow-x: auto; }
+table { width: 100%; }
+
+.error { color: #f44336; padding: 16px; }
+.mensaje { color: #2e7d32; padding: 16px; }

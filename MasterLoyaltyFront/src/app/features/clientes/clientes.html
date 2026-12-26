@@ -1,74 +1,115 @@
-<h2>Clientes</h2>
+<h2 class="titulo">Clientes</h2>
 
 @if (loading) {
   <p>Cargando...</p>
 } @else {
-  @if (error) {
-    <p style="color: red">{{ error }}</p>
-  }
+  @if (error) { <p class="error">{{ error }}</p> }
+  @if (mensaje) { <p class="mensaje">{{ mensaje }}</p> }
 
-  @if (mensaje) {
-    <p style="color: green">{{ mensaje }}</p>
-  }
+  <mat-card class="form-card">
+    <mat-card-content>
+      <form (ngSubmit)="guardar()" #f="ngForm" class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput name="nombre" [(ngModel)]="form.nombre" required />
+        </mat-form-field>
 
-  <form (ngSubmit)="guardar()" #f="ngForm"
-        style="display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem">
-    <input name="nombre" [(ngModel)]="form.nombre" placeholder="Nombre" required />
-    <input name="apellidos" [(ngModel)]="form.apellidos" placeholder="Apellidos" required />
-    <input name="direccion" [(ngModel)]="form.direccion" placeholder="Dirección" />
+        <mat-form-field appearance="outline">
+          <mat-label>Apellidos</mat-label>
+          <input matInput name="apellidos" [(ngModel)]="form.apellidos" required />
+        </mat-form-field>
 
-    @if (editandoId === null) {
-      <input name="email" type="email" [(ngModel)]="form.email" placeholder="Email" required />
-      <input name="password" type="password" [(ngModel)]="form.password" placeholder="Contraseña" required />
-      <select name="rol" [(ngModel)]="form.rol">
-        <option value="Cliente">Cliente</option>
-        <option value="Admin">Admin</option>
-      </select>
-    } @else {
-      <label>
-        <input name="isActive" type="checkbox" [(ngModel)]="form.isActive" />
-        Activo
-      </label>
-    }
+        <mat-form-field appearance="outline">
+          <mat-label>Dirección</mat-label>
+          <input matInput name="direccion" [(ngModel)]="form.direccion" />
+        </mat-form-field>
 
-    <button type="submit">{{ editandoId === null ? 'Crear' : 'Actualizar' }}</button>
+        @if (editandoId === null) {
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" name="email" [(ngModel)]="form.email" required />
+          </mat-form-field>
 
-    @if (editandoId !== null) {
-      <button type="button" (click)="resetForm()">Cancelar</button>
-    }
-  </form>
+          <mat-form-field appearance="outline">
+            <mat-label>Contraseña</mat-label>
+            <input matInput type="password" name="password" [(ngModel)]="form.password" required />
+          </mat-form-field>
 
-  <table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Nombre</th>
-        <th>Apellidos</th>
-        <th>Dirección</th>
-        <th>Email</th>
-        <th>Rol</th>
-        <th>Activo</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (c of clientes; track c.clienteId) {
-        <tr>
-          <td>{{ c.clienteId }}</td>
-          <td>{{ c.nombre }}</td>
-          <td>{{ c.apellidos }}</td>
-          <td>{{ c.direccion || '—' }}</td>
-          <td>{{ c.email }}</td>
-          <td>{{ c.rol }}</td>
-          <td>{{ c.isActive ? 'Sí' : 'No' }}</td>
-          <td>
-            <button type="button" (click)="editar(c)">Editar</button>
-            <button type="button" (click)="eliminar(c)">Eliminar</button>
-          </td>
-        </tr>
-      } @empty {
-        <tr><td colspan="8">No hay clientes.</td></tr>
-      }
-    </tbody>
-  </table>
+          <mat-form-field appearance="outline">
+            <mat-label>Rol</mat-label>
+            <mat-select name="rol" [(ngModel)]="form.rol">
+              <mat-option value="Cliente">Cliente</mat-option>
+              <mat-option value="Admin">Admin</mat-option>
+            </mat-select>
+          </mat-form-field>
+        } @else {
+          <mat-checkbox name="isActive" [(ngModel)]="form.isActive">Activo</mat-checkbox>
+        }
+
+        <div class="form-acciones">
+          <button mat-raised-button color="primary" type="submit">
+            {{ editandoId === null ? 'Crear' : 'Actualizar' }}
+          </button>
+          @if (editandoId !== null) {
+            <button mat-stroked-button type="button" (click)="resetForm()">Cancelar</button>
+          }
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="table-card">
+    <mat-card-content>
+      <div class="table-container">
+        <table mat-table [dataSource]="clientes" class="mat-elevation-z2">
+          <ng-container matColumnDef="clienteId">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let c">{{ c.clienteId }}</td>
+          </ng-container>
+          <ng-container matColumnDef="nombre">
+            <th mat-header-cell *matHeaderCellDef>Nombre</th>
+            <td mat-cell *matCellDef="let c">{{ c.nombre }}</td>
+          </ng-container>
+          <ng-container matColumnDef="apellidos">
+            <th mat-header-cell *matHeaderCellDef>Apellidos</th>
+            <td mat-cell *matCellDef="let c">{{ c.apellidos }}</td>
+          </ng-container>
+          <ng-container matColumnDef="direccion">
+            <th mat-header-cell *matHeaderCellDef>Dirección</th>
+            <td mat-cell *matCellDef="let c">{{ c.direccion || '—' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let c">{{ c.email }}</td>
+          </ng-container>
+          <ng-container matColumnDef="rol">
+            <th mat-header-cell *matHeaderCellDef>Rol</th>
+            <td mat-cell *matCellDef="let c">{{ c.rol }}</td>
+          </ng-container>
+          <ng-container matColumnDef="isActive">
+            <th mat-header-cell *matHeaderCellDef>Activo</th>
+            <td mat-cell *matCellDef="let c">{{ c.isActive ? 'Sí' : 'No' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let c">
+              <button mat-icon-button (click)="editar(c)" aria-label="Editar">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="eliminar(c)" aria-label="Eliminar">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell" colspan="8">No hay clientes.</td>
+          </tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
 }

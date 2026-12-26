@@ -3,11 +3,22 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TiendaService } from '../../core/services/tienda.service';
 import { Tienda, CreateTienda } from '../../core/models/models';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatTableModule } from '@angular/material/table';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-tiendas',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule, FormsModule,
+    MatFormFieldModule, MatInputModule, MatButtonModule,
+    MatTableModule, MatCheckboxModule, MatCardModule, MatIconModule
+  ],
   templateUrl: './tiendas.html',
   styleUrl: './tiendas.css'
 })
@@ -15,6 +26,7 @@ export class Tiendas implements OnInit {
   private readonly service = inject(TiendaService);
   private readonly cdr = inject(ChangeDetectorRef);
 
+  displayedColumns: string[] = ['tiendaId', 'sucursal', 'direccion', 'isActive', 'acciones']
   tiendas: Tienda[] = [];
   loading = false;
   error: string | null = null;

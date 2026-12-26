@@ -1,43 +1,56 @@
-<h2>Mis compras</h2>
+<h2 class="titulo">Mis compras</h2>
 
 @if (loading) {
   <p>Cargando historial...</p>
 } @else {
   @if (error) {
-    <p style="color: red">{{ error }}</p>
+    <p class="error">{{ error }}</p>
   } @else if (historial.length === 0) {
-    <p>No has realizado compras todavía.</p>
+    <p class="vacio">No has realizado compras todavía.</p>
   } @else {
     @for (h of historial; track $index) {
-      <div class="compra">
-        <div class="compra-header">
-          <strong>Compra del {{ h.fechaCompra | date:'medium' }}</strong>
-          <span class="compra-total">Total: ${{ h.total | number:'1.2-2' }} ({{ h.totalUnidades }} uds.)</span>
-        </div>
+      <mat-card class="compra-card">
+        <mat-card-header>
+          <mat-card-title>
+            Compra del {{ h.fechaCompra | date:'medium' }}
+          </mat-card-title>
+          <mat-card-subtitle>
+            Total: ${{ h.total | number:'1.2-2' }} ({{ h.totalUnidades }} uds.)
+          </mat-card-subtitle>
+        </mat-card-header>
 
-        <table class="compra-items">
-          <thead>
-            <tr>
-              <th>Artículo</th>
-              <th>Código</th>
-              <th>Precio unit.</th>
-              <th>Cantidad</th>
-              <th>Subtotal</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (i of h.items; track i.articuloId) {
-              <tr>
-                <td>{{ i.descripcion }}</td>
-                <td>{{ i.codigo }}</td>
-                <td>${{ i.precioUnitario | number:'1.2-2' }}</td>
-                <td>{{ i.cantidad }}</td>
-                <td>${{ i.subtotal | number:'1.2-2' }}</td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
+        <mat-card-content>
+          <table mat-table [dataSource]="h.items" class="mat-elevation-z1">
+            <ng-container matColumnDef="descripcion">
+              <th mat-header-cell *matHeaderCellDef>Artículo</th>
+              <td mat-cell *matCellDef="let i">{{ i.descripcion }}</td>
+            </ng-container>
+            <ng-container matColumnDef="codigo">
+              <th mat-header-cell *matHeaderCellDef>Código</th>
+              <td mat-cell *matCellDef="let i">{{ i.codigo }}</td>
+            </ng-container>
+            <ng-container matColumnDef="precio">
+              <th mat-header-cell *matHeaderCellDef>Precio unit.</th>
+              <td mat-cell *matCellDef="let i">
+                ${{ i.precioUnitario | number:'1.2-2' }}
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="cantidad">
+              <th mat-header-cell *matHeaderCellDef>Cantidad</th>
+              <td mat-cell *matCellDef="let i">{{ i.cantidad }}</td>
+            </ng-container>
+            <ng-container matColumnDef="subtotal">
+              <th mat-header-cell *matHeaderCellDef>Subtotal</th>
+              <td mat-cell *matCellDef="let i">
+                ${{ i.subtotal | number:'1.2-2' }}
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </mat-card-content>
+      </mat-card>
     }
   }
 }

@@ -21,5 +21,21 @@ namespace ExamenMasterLoyalty.Controllers
                 ? Unauthorized(new { message = "Credenciales inválidas" })
                 : Ok(result);
         }
+
+        [HttpPost("register")]
+        [AllowAnonymous]
+        public async Task<ActionResult<LoginResponseDto>> Register(
+        [FromBody] RegisterRequestDto dto, CancellationToken ct)
+        {
+            try
+            {
+                var result = await _authService.RegisterAsync(dto, ct);
+                return Ok(result);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(new { message = ex.Message });
+            }
+        }
     }
 }

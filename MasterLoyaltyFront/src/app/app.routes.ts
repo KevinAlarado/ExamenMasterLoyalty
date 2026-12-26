@@ -40,5 +40,9 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/compras/compras').then(m => m.Compras)
   },
+  { 
+    path: 'registro', 
+    loadComponent: () => import('./features/registro/registro').then(m => m.Registro) 
+  },
   { path: '**', redirectTo: 'catalogo' }
 ];

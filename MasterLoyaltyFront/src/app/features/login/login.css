@@ -1,0 +1,49 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 64px);
+  padding: 16px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.full-width { width: 100%; }
+
+.error { color: #f44336; margin-bottom: 8px; }
+
+.error-box {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  background: #fdecea;
+  color: #b71c1c;
+  border: 1px solid #f5c6cb;
+  border-radius: 6px;
+  padding: .6rem .8rem;
+  margin-bottom: .75rem;
+  font-size: .9rem;
+}
+
+.error-icon {
+  font-size: 20px;
+  height: 20px;
+  width: 20px;
+}
+
+
+.registro-link {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: .9rem;
+}

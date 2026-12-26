@@ -1,0 +1,55 @@
+<div class="registro-container">
+  <mat-card class="registro-card">
+    <mat-card-header>
+      <mat-card-title>Crear cuenta</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (error) {
+        <p class="error">{{ error }}</p>
+      }
+
+      <form (ngSubmit)="register()" #f="ngForm" class="registro-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput name="nombre" [(ngModel)]="nombre" required autocomplete="given-name" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Apellidos</mat-label>
+          <input matInput name="apellidos" [(ngModel)]="apellidos" required autocomplete="family-name" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Dirección (opcional)</mat-label>
+          <input matInput name="direccion" [(ngModel)]="direccion" autocomplete="street-address" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" name="email" [(ngModel)]="email" required autocomplete="email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <input matInput type="password" name="password" [(ngModel)]="password" required autocomplete="new-password" />
+          <mat-hint>Mínimo 6 caracteres</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Confirmar contraseña</mat-label>
+          <input matInput type="password" name="confirmPassword" [(ngModel)]="confirmPassword" required autocomplete="new-password" />
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit"
+                [disabled]="loading" class="full-width">
+          {{ loading ? 'Creando cuenta...' : 'Registrarse' }}
+        </button>
+      </form>
+
+      <div class="login-link">
+        ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,39 +1,5 @@
-.compra {
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  background: #fafafa;
-}
-
-.compra-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: .75rem;
-  font-size: .95rem;
-}
-
-.compra-total {
-  font-weight: bold;
-  color: #2a7;
-}
-
-.compra-items {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: .85rem;
-  background: #fff;
-}
-
-.compra-items th,
-.compra-items td {
-  border: 1px solid #ddd;
-  padding: .35rem .5rem;
-  text-align: left;
-}
-
-.compra-items th {
-  background: #f0f0f0;
-  font-weight: 600;
-}
+.titulo { margin: 16px; }
+.compra-card { margin: 16px; }
+table { width: 100%; }
+.vacio, .error { padding: 16px; }
+.error { color: #f44336; }

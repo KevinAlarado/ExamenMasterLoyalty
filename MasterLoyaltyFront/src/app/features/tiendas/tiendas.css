@@ -1,0 +1,19 @@
+.titulo { margin: 16px; }
+.form-card, .table-card { margin: 16px; }
+
+.form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.form-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.table-container { overflow-x: auto; }
+table { width: 100%; }
+
+.error { color: #f44336; padding: 16px; }
