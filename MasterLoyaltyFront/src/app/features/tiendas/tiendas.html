@@ -1,0 +1,46 @@
+<h2>Tiendas</h2>
+
+@if (loading) {
+  <p>Cargando...</p>
+}
+
+@if (error) {
+  <p style="color: red">{{ error }}</p>
+}
+
+<form (ngSubmit)="guardar()" #f="ngForm" style="margin-bottom: 1rem; display: flex; gap: .5rem; flex-wrap: wrap">
+  <input name="sucursal" [(ngModel)]="form.sucursal" placeholder="Sucursal" required />
+  <input name="direccion" [(ngModel)]="form.direccion" placeholder="Dirección" />
+  <button type="submit">{{ editandoId === null ? 'Crear' : 'Actualizar' }}</button>
+  @if (editandoId !== null) {
+    <button type="button" (click)="resetForm()">Cancelar</button>
+  }
+</form>
+
+<table border="1" cellpadding="6" style="border-collapse: collapse">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Sucursal</th>
+      <th>Dirección</th>
+      <th>Activa</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (t of tiendas; track t.tiendaId) {
+      <tr>
+        <td>{{ t.tiendaId }}</td>
+        <td>{{ t.sucursal }}</td>
+        <td>{{ t.direccion || '—' }}</td>
+        <td>{{ t.isActive ? 'Sí' : 'No' }}</td>
+        <td>
+          <button type="button" (click)="editar(t)">Editar</button>
+          <button type="button" (click)="eliminar(t)">Eliminar</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="5">No hay tiendas.</td></tr>
+    }
+  </tbody>
+</table>

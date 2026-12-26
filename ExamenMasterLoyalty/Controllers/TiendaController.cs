@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using MasterLoyaltyBusiness.DTOs.Tienda;
+﻿using MasterLoyaltyBusiness.DTOs.Tienda;
 using MasterLoyaltyBusiness.Interfaces;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
-namespace ExamenMasterLoyalty.MasterLoyaltyAPI.Controllers;
+namespace ExamenMasterLoyalty.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class TiendaController : ControllerBase
@@ -23,6 +25,7 @@ public class TiendaController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<TiendaDto>> Create([FromBody] CreateTiendaDto dto, CancellationToken ct)
     {
         try
@@ -37,6 +40,7 @@ public class TiendaController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<TiendaDto>> Update(int id, [FromBody] UpdateTiendaDto dto, CancellationToken ct)
     {
         try
@@ -51,6 +55,7 @@ public class TiendaController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
         var ok = await _service.DeleteAsync(id, ct);

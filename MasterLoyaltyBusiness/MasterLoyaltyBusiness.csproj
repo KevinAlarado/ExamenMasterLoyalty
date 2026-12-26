@@ -1,6 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.26.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\MasterLoyaltyModel\MasterLoyaltyModel.csproj" />
     <ProjectReference Include="..\MasterLoyaltyData\MasterLoyaltyData.csproj" />
   </ItemGroup>

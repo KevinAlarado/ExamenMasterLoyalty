@@ -11,7 +11,8 @@ public static class DependencyInjection
     {
         services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
         services.AddScoped<ITiendaRepository, TiendaRepository>();
-        
+        services.AddScoped<IClienteRepository, ClienteRepository>();
+
         return services;
     }
 }
