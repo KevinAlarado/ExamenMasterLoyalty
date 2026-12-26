@@ -25,8 +25,9 @@ public partial class MasterLoyaltyContext : DbContext
     public virtual DbSet<ClienteArticulo> ClienteArticulos { get; set; }
 
     public virtual DbSet<Tienda> Tienda { get; set; }
+    public DbSet<CarritoItem> CarritoItems => Set<CarritoItem>();
 
-    
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Articulo>(entity =>
@@ -99,7 +100,7 @@ public partial class MasterLoyaltyContext : DbContext
 
             entity.HasIndex(e => e.ClienteId, "IX_ClienteArticulo_ClienteId");
 
-            entity.HasIndex(e => new { e.ClienteId, e.ArticuloId }, "UQ_ClienteArticulo_Cliente_Articulo").IsUnique();
+            entity.HasIndex(e => new { e.ClienteId, e.ArticuloId }, "IX_ClienteArticulo_Cliente_Articulo");
 
             entity.Property(e => e.Cantidad).HasDefaultValue(1);
             entity.Property(e => e.Fecha)
@@ -129,6 +130,31 @@ public partial class MasterLoyaltyContext : DbContext
             entity.Property(e => e.IsActive).HasDefaultValue(true);
             entity.Property(e => e.Sucursal).HasMaxLength(150);
             entity.Property(e => e.UpdatedAt).HasPrecision(0);
+        });
+
+        modelBuilder.Entity<CarritoItem>(entity =>
+        {
+            entity.ToTable("CarritoItems");
+
+            entity.HasKey(e => e.CarritoItemId);
+
+            entity.HasIndex(e => e.ArticuloId, "IX_CarritoItems_ArticuloId");
+            entity.HasIndex(e => e.ClienteId, "IX_CarritoItems_ClienteId");
+            entity.HasIndex(e => new { e.ClienteId, e.ArticuloId }, "UQ_CarritoItems_Cliente_Articulo").IsUnique();
+
+            entity.Property(e => e.Cantidad).HasDefaultValue(1);
+            entity.Property(e => e.FechaAgregado)
+                .HasPrecision(0)
+                .HasDefaultValueSql("(sysutcdatetime())");
+            entity.Property(e => e.PrecioUnitario).HasColumnType("decimal(18, 2)");
+
+            entity.HasOne(d => d.Articulo).WithMany()
+                .HasForeignKey(d => d.ArticuloId)
+                .HasConstraintName("FK_CarritoItems_Articulos");
+
+            entity.HasOne(d => d.Cliente).WithMany()
+                .HasForeignKey(d => d.ClienteId)
+                .HasConstraintName("FK_CarritoItems_Clientes");
         });
 
         OnModelCreatingPartial(modelBuilder);

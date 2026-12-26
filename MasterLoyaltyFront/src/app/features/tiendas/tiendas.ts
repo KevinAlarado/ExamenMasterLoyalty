@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef  } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TiendaService } from '../../core/services/tienda.service';
@@ -13,6 +13,7 @@ import { Tienda, CreateTienda } from '../../core/models/models';
 })
 export class Tiendas implements OnInit {
   private readonly service = inject(TiendaService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   tiendas: Tienda[] = [];
   loading = false;
@@ -29,11 +30,17 @@ export class Tiendas implements OnInit {
   cargar(): void {
     this.loading = true;
     this.error = null;
+    this.cdr.markForCheck();
     this.service.getAll().subscribe({
-      next: data => { this.tiendas = data; this.loading = false; },
+      next: data => { 
+        this.tiendas = data; 
+        this.loading = false; 
+        this.cdr.markForCheck();
+      },
       error: err => {
         this.error = 'No se pudieron cargar las tiendas: ' + (err?.message ?? 'error desconocido');
         this.loading = false;
+        this.cdr.markForCheck();
       }
     });
   }

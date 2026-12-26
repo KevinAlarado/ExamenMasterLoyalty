@@ -1,52 +1,61 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, map } from 'rxjs';
-import { CarritoItem } from '../models/models';
-
-const CART_KEY = 'ml_cart';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { Carrito, HistorialCompra, CompraResult   } from '../models/models';
 
 @Injectable({ providedIn: 'root' })
 export class CarritoService {
-  private readonly _items$ = new BehaviorSubject<CarritoItem[]>(this.load());
-  readonly items$ = this._items$.asObservable();
-  readonly count$ = this.items$.pipe(map(items => items.reduce((a, i) => a + i.cantidad, 0)));
-  readonly total$ = this.items$.pipe(map(items => items.reduce((a, i) => a + i.subtotal, 0)));
+  private readonly http = inject(HttpClient);
+  private readonly base = `${environment.apiUrl}/Carrito`;
 
-  add(item: Omit<CarritoItem, 'subtotal'>): void {
-    const items = [...this._items$.value];
-    const idx = items.findIndex(i => i.articuloId === item.articuloId);
-    if (idx >= 0) {
-      items[idx] = { ...items[idx], cantidad: items[idx].cantidad + item.cantidad };
-      items[idx].subtotal = items[idx].precioUnitario * items[idx].cantidad;
-    } else {
-      items.push({ ...item, subtotal: item.precioUnitario * item.cantidad });
-    }
-    this.commit(items);
+  private readonly _carrito$ = new BehaviorSubject<Carrito | null>(null);
+  readonly carrito$ = this._carrito$.asObservable();
+
+  get count$(): Observable<number> {
+    return new Observable<number>(sub => {
+      this._carrito$.subscribe(c => sub.next(c?.totalUnidades ?? 0));
+    });
   }
 
-  updateCantidad(articuloId: number, cantidad: number): void {
-    const items = this._items$.value.map(i =>
-      i.articuloId === articuloId
-        ? { ...i, cantidad, subtotal: i.precioUnitario * cantidad }
-        : i
-    ).filter(i => i.cantidad > 0);
-    this.commit(items);
+  load(): Observable<Carrito> {
+    return this.http.get<Carrito>(this.base).pipe(tap(c => this._carrito$.next(c)));
   }
 
-  remove(articuloId: number): void {
-    this.commit(this._items$.value.filter(i => i.articuloId !== articuloId));
+  add(articuloId: number, cantidad = 1): Observable<Carrito> {
+    return this.http.post<Carrito>(`${this.base}/items`, { articuloId, cantidad })
+      .pipe(tap(c => this._carrito$.next(c)));
   }
 
-  clear(): void {
-    this.commit([]);
+  update(articuloId: number, cantidad: number): Observable<Carrito> {
+    return this.http.put<Carrito>(`${this.base}/items/${articuloId}`, { cantidad })
+      .pipe(tap(c => this._carrito$.next(c)));
   }
 
-  private commit(items: CarritoItem[]): void {
-    this._items$.next(items);
-    localStorage.setItem(CART_KEY, JSON.stringify(items));
+  remove(articuloId: number): Observable<Carrito> {
+    return this.http.delete<Carrito>(`${this.base}/items/${articuloId}`)
+      .pipe(tap(c => this._carrito$.next(c)));
   }
 
-  private load(): CarritoItem[] {
-    const raw = localStorage.getItem(CART_KEY);
-    return raw ? JSON.parse(raw) : [];
+  clear(): Observable<Carrito> {
+    return this.http.delete<Carrito>(this.base)
+      .pipe(tap(c => this._carrito$.next(c)));
   }
+
+  reset(): void {
+    this._carrito$.next(null);
+  }
+
+  checkout(): Observable<CompraResult> {
+  return this.http.post<CompraResult>(`${this.base}/checkout`, {})
+    .pipe(tap(() => {
+      // El carrito queda vacío
+      this._carrito$.next({ clienteId: 0, items: [], total: 0, totalUnidades: 0 });
+    }));
+  }
+
+  historial(): Observable<HistorialCompra[]> {
+    return this.http.get<HistorialCompra[]>(`${this.base}/historial`);
+  }
+
 }

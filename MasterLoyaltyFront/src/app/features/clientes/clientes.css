@@ -1,0 +1,12 @@
+table {
+  font-size: .9rem;
+}
+
+button {
+  margin-right: .25rem;
+  cursor: pointer;
+}
+
+input, select {
+  padding: .35rem .5rem;
+}

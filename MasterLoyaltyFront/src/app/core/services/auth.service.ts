@@ -1,14 +1,17 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject  } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { LoginRequest, LoginResponse } from '../models/models';
+import { CarritoService } from './carrito.service';
 
 const TOKEN_KEY = 'ml_token';
 const USER_KEY = 'ml_user';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
+
+  private readonly carrito = inject(CarritoService);
   private readonly _user$ = new BehaviorSubject<LoginResponse | null>(this.loadUser());
   readonly user$ = this._user$.asObservable();
 
@@ -32,6 +35,10 @@ export class AuthService {
         localStorage.setItem(TOKEN_KEY, res.token);
         localStorage.setItem(USER_KEY, JSON.stringify(res));
         this._user$.next(res);
+
+        this.carrito.load().subscribe({
+          error: err => console.warn('No se pudo cargar el carrito al iniciar sesión', err)
+        });
       }));
   }
 

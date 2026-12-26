@@ -12,6 +12,8 @@ public static class DependencyInjection
         services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
         services.AddScoped<ITiendaRepository, TiendaRepository>();
         services.AddScoped<IClienteRepository, ClienteRepository>();
+        services.AddScoped<IArticuloRepository, ArticuloRepository>();
+        services.AddScoped<ICarritoRepository, CarritoRepository>();
 
         return services;
     }

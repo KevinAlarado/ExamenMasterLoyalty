@@ -1,1 +1,29 @@
-<p>login works!</p>
+<div style="max-width: 360px; margin: 2rem auto; font-family: sans-serif">
+  <h2>Iniciar sesión</h2>
+
+  @if (error) {
+    <p style="color: red">{{ error }}</p>
+  }
+
+  <form (ngSubmit)="login()" #f="ngForm" style="display: flex; flex-direction: column; gap: .5rem">
+    <input
+      name="email"
+      type="email"
+      [(ngModel)]="email"
+      placeholder="Email"
+      required
+      autocomplete="username"
+    />
+    <input
+      name="password"
+      type="password"
+      [(ngModel)]="password"
+      placeholder="Contraseña"
+      required
+      autocomplete="current-password"
+    />
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Entrando...' : 'Entrar' }}
+    </button>
+  </form>
+</div>

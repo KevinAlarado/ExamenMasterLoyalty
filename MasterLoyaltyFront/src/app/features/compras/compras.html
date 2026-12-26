@@ -1,0 +1,43 @@
+<h2>Mis compras</h2>
+
+@if (loading) {
+  <p>Cargando historial...</p>
+} @else {
+  @if (error) {
+    <p style="color: red">{{ error }}</p>
+  } @else if (historial.length === 0) {
+    <p>No has realizado compras todavía.</p>
+  } @else {
+    @for (h of historial; track $index) {
+      <div class="compra">
+        <div class="compra-header">
+          <strong>Compra del {{ h.fechaCompra | date:'medium' }}</strong>
+          <span class="compra-total">Total: ${{ h.total | number:'1.2-2' }} ({{ h.totalUnidades }} uds.)</span>
+        </div>
+
+        <table class="compra-items">
+          <thead>
+            <tr>
+              <th>Artículo</th>
+              <th>Código</th>
+              <th>Precio unit.</th>
+              <th>Cantidad</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (i of h.items; track i.articuloId) {
+              <tr>
+                <td>{{ i.descripcion }}</td>
+                <td>{{ i.codigo }}</td>
+                <td>${{ i.precioUnitario | number:'1.2-2' }}</td>
+                <td>{{ i.cantidad }}</td>
+                <td>${{ i.subtotal | number:'1.2-2' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+}

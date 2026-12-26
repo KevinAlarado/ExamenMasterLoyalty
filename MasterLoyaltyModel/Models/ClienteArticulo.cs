@@ -20,4 +20,5 @@ public partial class ClienteArticulo
     public virtual Articulo Articulo { get; set; } = null!;
 
     public virtual Cliente Cliente { get; set; } = null!;
+
 }

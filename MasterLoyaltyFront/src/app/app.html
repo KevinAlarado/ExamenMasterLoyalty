@@ -1,1 +1,32 @@
+<nav style="display: flex; gap: 1rem; padding: .75rem 1rem; border-bottom: 1px solid #ddd; font-family: sans-serif">
+  <a routerLink="/catalogo">Catálogo</a>
+  <a routerLink="/carrito">
+  Carrito
+  @if (carritoCount$ | async; as count) 
+  {
+    @if (count > 0) 
+    {
+      <span style="background: red; color: white; border-radius: 10px; padding: 0 6px; font-size: .75rem">
+        {{ count }}
+      </span>
+    }
+  }
+</a>
+
+  @if (auth.user$ | async; as user) {
+    <span style="margin-left: auto">
+      Hola, {{ user.nombre }} ({{ user.rol }})
+    </span>
+    @if (user.rol === 'Admin') {
+      <a routerLink="/tiendas">Tiendas</a>
+      <a routerLink="/clientes">Clientes</a>
+      <a routerLink="/articulos">Artículos</a>
+    }
+    <a routerLink="/compras">Mis compras</a>
+    <button type="button" (click)="logout()">Salir</button>
+  } @else {
+    <a routerLink="/login" style="margin-left: auto">Login</a>
+  }
+</nav>
+
 <router-outlet />

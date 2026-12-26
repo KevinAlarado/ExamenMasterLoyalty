@@ -1,0 +1,74 @@
+<h2>Clientes</h2>
+
+@if (loading) {
+  <p>Cargando...</p>
+} @else {
+  @if (error) {
+    <p style="color: red">{{ error }}</p>
+  }
+
+  @if (mensaje) {
+    <p style="color: green">{{ mensaje }}</p>
+  }
+
+  <form (ngSubmit)="guardar()" #f="ngForm"
+        style="display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem">
+    <input name="nombre" [(ngModel)]="form.nombre" placeholder="Nombre" required />
+    <input name="apellidos" [(ngModel)]="form.apellidos" placeholder="Apellidos" required />
+    <input name="direccion" [(ngModel)]="form.direccion" placeholder="Dirección" />
+
+    @if (editandoId === null) {
+      <input name="email" type="email" [(ngModel)]="form.email" placeholder="Email" required />
+      <input name="password" type="password" [(ngModel)]="form.password" placeholder="Contraseña" required />
+      <select name="rol" [(ngModel)]="form.rol">
+        <option value="Cliente">Cliente</option>
+        <option value="Admin">Admin</option>
+      </select>
+    } @else {
+      <label>
+        <input name="isActive" type="checkbox" [(ngModel)]="form.isActive" />
+        Activo
+      </label>
+    }
+
+    <button type="submit">{{ editandoId === null ? 'Crear' : 'Actualizar' }}</button>
+
+    @if (editandoId !== null) {
+      <button type="button" (click)="resetForm()">Cancelar</button>
+    }
+  </form>
+
+  <table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellidos</th>
+        <th>Dirección</th>
+        <th>Email</th>
+        <th>Rol</th>
+        <th>Activo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of clientes; track c.clienteId) {
+        <tr>
+          <td>{{ c.clienteId }}</td>
+          <td>{{ c.nombre }}</td>
+          <td>{{ c.apellidos }}</td>
+          <td>{{ c.direccion || '—' }}</td>
+          <td>{{ c.email }}</td>
+          <td>{{ c.rol }}</td>
+          <td>{{ c.isActive ? 'Sí' : 'No' }}</td>
+          <td>
+            <button type="button" (click)="editar(c)">Editar</button>
+            <button type="button" (click)="eliminar(c)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="8">No hay clientes.</td></tr>
+      }
+    </tbody>
+  </table>
+}

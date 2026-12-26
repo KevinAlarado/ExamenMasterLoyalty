@@ -1,0 +1,101 @@
+<h2>Artículos</h2>
+
+@if (loading) {
+  <p>Cargando...</p>
+} @else {
+  @if (error) {
+    <p style="color: red">{{ error }}</p>
+  }
+
+  @if (mensaje) {
+    <p style="color: green">{{ mensaje }}</p>
+  }
+
+  <!-- Formulario -->
+  <form (ngSubmit)="guardar()" #f="ngForm"
+        style="display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; padding: .75rem; border: 1px solid #ddd; border-radius: 6px">
+    <input name="codigo" [(ngModel)]="form.codigo" placeholder="Código (ej. ART-006)" required />
+    <input name="descripcion" [(ngModel)]="form.descripcion" placeholder="Descripción" required />
+    <input name="precio" type="number" step="0.01" [(ngModel)]="form.precio" placeholder="Precio" required />
+    <input name="stock" type="number" [(ngModel)]="form.stock" placeholder="Stock" required />
+    <input name="imagen" [(ngModel)]="form.imagen" placeholder="URL imagen (opcional)" />
+
+    @if (editandoId !== null) {
+      <label>
+        <input name="isActive" type="checkbox" [(ngModel)]="form.isActive" />
+        Activo
+      </label>
+    }
+
+    <button type="submit">{{ editandoId === null ? 'Crear' : 'Actualizar' }}</button>
+
+    @if (editandoId !== null) {
+      <button type="button" (click)="resetForm()">Cancelar</button>
+    }
+  </form>
+
+  <!-- Relación Artículo-Tienda -->
+  <fieldset style="margin-bottom: 1rem; padding: .75rem; border: 1px solid #ddd; border-radius: 6px">
+    <legend>Tiendas (relación Artículo–Tienda)</legend>
+
+    @if (tiendasSeleccionadas.length === 0) {
+      <p style="margin: 0; color: #888">Sin tiendas asignadas. Clic en "Agregar tienda" para asociar.</p>
+    }
+
+    @for (t of tiendasSeleccionadas; track $index) {
+      <div style="display: flex; gap: .5rem; align-items: center; margin-bottom: .5rem">
+        <select [(ngModel)]="t.tiendaId" [ngModelOptions]="{ standalone: true }">
+          <option [value]="0" disabled>-- Selecciona tienda --</option>
+          @for (ti of tiendas; track ti.tiendaId) {
+            <option [value]="ti.tiendaId">{{ ti.sucursal }}</option>
+          }
+        </select>
+
+        <input type="number" min="1" [(ngModel)]="t.stock"
+               [ngModelOptions]="{ standalone: true }"
+               placeholder="Stock en tienda" style="width: 120px" />
+
+        <input type="number" step="0.01" [(ngModel)]="t.precio"
+               [ngModelOptions]="{ standalone: true }"
+               placeholder="Precio (opcional)" style="width: 140px" />
+
+        <button type="button" (click)="quitarTienda($index)">Quitar</button>
+      </div>
+    }
+
+    <button type="button" (click)="agregarTienda()">+ Agregar tienda</button>
+  </fieldset>
+
+  <!-- Tabla de artículos -->
+  <table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Código</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Activo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (a of articulos; track a.articuloId) {
+        <tr>
+          <td>{{ a.articuloId }}</td>
+          <td>{{ a.codigo }}</td>
+          <td>{{ a.descripcion }}</td>
+          <td>${{ a.precio | number:'1.2-2' }}</td>
+          <td>{{ a.stock }}</td>
+          <td>{{ a.isActive ? 'Sí' : 'No' }}</td>
+          <td>
+            <button type="button" (click)="editar(a)">Editar</button>
+            <button type="button" (click)="eliminar(a)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="7">No hay artículos.</td></tr>
+      }
+    </tbody>
+  </table>
+}
